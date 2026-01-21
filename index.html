@@ -1,0 +1,2074 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NETWING | Professional Website Development for South African Businesses</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Variables - Updated with Black Theme */
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-light: #3b82f6;
+            --secondary: #000000;
+            --dark-bg: #0f172a;
+            --darker-bg: #020617;
+            --accent: #f59e0b;
+            --light: #f8fafc;
+            --light-bg: #ffffff;
+            --gray: #64748b;
+            --light-gray: #e2e8f0;
+            --success: #10b981;
+            --border-radius: 8px;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--secondary);
+            background-color: var(--light-bg);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: var(--secondary);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        /* Logo Container */
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        /* Custom Logo Styling */
+        .custom-logo {
+            height: 45px;
+            width: auto;
+            object-fit: contain;
+            transition: var(--transition);
+        }
+
+        .logo-text {
+            font-family: 'Poppins', sans-serif;
+            font-size: 26px;
+            font-weight: 700;
+            color: white;
+        }
+
+        .logo-text span {
+            color: var(--primary);
+        }
+
+        /* Fallback Logo if custom logo doesn't load */
+        .logo-fallback {
+            background-color: var(--primary);
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 20px;
+            box-shadow: 0 4px 6px rgba(37, 99, 235, 0.2);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 16px;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary);
+            bottom: -5px;
+            left: 0;
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: white;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .header-cta {
+            background-color: var(--primary);
+            color: white;
+            padding: 10px 24px;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .header-cta:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section - BLACK */
+        .hero {
+            padding: 160px 0 100px;
+            background-color: var(--secondary);
+            position: relative;
+            overflow: hidden;
+            color: white;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(0,0,0,0.9) 0%, rgba(15,23,42,0.95) 100%);
+            z-index: 1;
+        }
+
+        .hero-content {
+            max-width: 700px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: var(--light-gray);
+            margin-bottom: 40px;
+            max-width: 600px;
+        }
+
+        .hero-features {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+            color: white;
+        }
+
+        .feature-icon {
+            background-color: var(--primary);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            font-family: 'Inter', sans-serif;
+            font-size: 16px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(37, 99, 235, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .hero-image {
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 45%;
+            max-width: 600px;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-image-placeholder {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.2) 0%, rgba(37, 99, 235, 0.4) 100%);
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            font-weight: 600;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        /* Services Section - DARK */
+        .services {
+            padding: 100px 0;
+            background-color: var(--dark-bg);
+            color: white;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 36px;
+            margin-bottom: 15px;
+            color: white;
+        }
+
+        .section-header p {
+            color: var(--light-gray);
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 18px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: var(--border-radius);
+            padding: 40px 30px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border-color: var(--primary);
+            background-color: rgba(37, 99, 235, 0.1);
+        }
+
+        .service-icon {
+            width: 70px;
+            height: 70px;
+            background-color: rgba(37, 99, 235, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            color: var(--primary);
+            font-size: 28px;
+            border: 2px solid var(--primary);
+        }
+
+        .service-card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: white;
+        }
+
+        .service-card p {
+            color: var(--light-gray);
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .service-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+        }
+
+        .service-link:hover {
+            gap: 12px;
+        }
+
+        .services-cta {
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        /* Stats Section - BLACK */
+        .stats-section {
+            padding: 80px 0;
+            background-color: var(--secondary);
+            color: white;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+
+        .stat-item {
+            padding: 30px;
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: var(--border-radius);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .stat-item h3 {
+            font-size: 42px;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .stat-item p {
+            color: var(--light-gray);
+            font-weight: 500;
+        }
+
+        /* Process Section - DARK */
+        .process {
+            padding: 100px 0;
+            background-color: var(--darker-bg);
+            color: white;
+        }
+
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .process-step {
+            text-align: center;
+            position: relative;
+        }
+
+        .step-number {
+            width: 70px;
+            height: 70px;
+            background-color: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: 700;
+            margin: 0 auto 25px;
+            position: relative;
+            z-index: 2;
+            border: 3px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 20px rgba(37, 99, 235, 0.3);
+        }
+
+        .process-step:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            top: 35px;
+            left: calc(50% + 35px);
+            width: calc(100% - 70px);
+            height: 2px;
+            background-color: var(--light-gray);
+            z-index: 1;
+            opacity: 0.2;
+        }
+
+        .process-step h3 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: white;
+        }
+
+        .process-step p {
+            color: var(--light-gray);
+        }
+
+        .process-stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 80px;
+            text-align: center;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .process-stat-item {
+            background-color: rgba(255, 255, 255, 0.05);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            min-width: 200px;
+        }
+
+        .process-stat-item h3 {
+            font-size: 36px;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .process-stat-item p {
+            color: var(--light-gray);
+            font-weight: 500;
+        }
+
+        /* Why Choose Us Section - DARK */
+        .why-us {
+            padding: 100px 0;
+            background-color: var(--dark-bg);
+            color: white;
+        }
+
+        .why-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .why-text h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .why-text p {
+            color: var(--light-gray);
+            margin-bottom: 30px;
+            font-size: 17px;
+        }
+
+        .why-features {
+            list-style: none;
+        }
+
+        .why-features li {
+            margin-bottom: 20px;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            padding: 15px;
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: var(--border-radius);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: var(--transition);
+        }
+
+        .why-features li:hover {
+            border-color: var(--primary);
+            background-color: rgba(37, 99, 235, 0.1);
+        }
+
+        .why-features li i {
+            color: var(--primary);
+            font-size: 20px;
+            margin-top: 3px;
+            flex-shrink: 0;
+        }
+
+        .why-image-placeholder {
+            height: 400px;
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.2) 0%, rgba(37, 99, 235, 0.4) 100%);
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            font-weight: 600;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Testimonials Section - BLACK */
+        .testimonials {
+            padding: 100px 0;
+            background-color: var(--secondary);
+            color: white;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .testimonial-card {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: var(--transition);
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            background-color: rgba(37, 99, 235, 0.1);
+        }
+
+        .testimonial-content {
+            font-style: italic;
+            margin-bottom: 20px;
+            color: var(--light-gray);
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 18px;
+        }
+
+        .author-info h4 {
+            color: white;
+            margin-bottom: 5px;
+        }
+
+        .author-info p {
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        /* Pricing Section - DARK */
+        .pricing {
+            padding: 100px 0;
+            background-color: var(--darker-bg);
+            color: white;
+        }
+
+        .pricing-tables {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 50px;
+            flex-wrap: wrap;
+        }
+
+        .pricing-card {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 40px 30px;
+            width: 100%;
+            max-width: 350px;
+            position: relative;
+            transition: var(--transition);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .pricing-card.popular {
+            border-color: var(--accent);
+            background-color: rgba(255, 255, 255, 0.08);
+            transform: scale(1.05);
+        }
+
+        .pricing-card.popular:hover {
+            transform: scale(1.05) translateY(-10px);
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--accent);
+            color: var(--secondary);
+            padding: 6px 20px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .package-name {
+            font-size: 24px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        .package-description {
+            color: var(--light-gray);
+            margin-bottom: 25px;
+            font-size: 15px;
+            min-height: 60px;
+        }
+
+        .price {
+            margin-bottom: 30px;
+        }
+
+        .price-amount {
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .price-period {
+            color: var(--light-gray);
+            font-size: 16px;
+        }
+
+        .features-list {
+            list-style: none;
+            margin-bottom: 40px;
+        }
+
+        .features-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            color: var(--light-gray);
+        }
+
+        .features-list li:last-child {
+            border-bottom: none;
+        }
+
+        .feature-icon {
+            color: var(--success);
+            margin-right: 10px;
+            font-size: 16px;
+        }
+
+        .feature-not-included {
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        .feature-not-included .feature-icon {
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        .pricing-cta {
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        /* Contact Section - BLACK */
+        .contact {
+            padding: 100px 0;
+            background-color: var(--secondary);
+            color: white;
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+        }
+
+        .contact-info h3 {
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .contact-info p {
+            color: var(--light-gray);
+            margin-bottom: 40px;
+        }
+
+        .contact-details {
+            margin-top: 40px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            padding: 15px;
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: var(--border-radius);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: var(--transition);
+        }
+
+        .contact-item:hover {
+            border-color: var(--primary);
+            background-color: rgba(37, 99, 235, 0.1);
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+        }
+
+        .contact-form {
+            background-color: rgba(255, 255, 255, 0.05);
+            padding: 40px;
+            border-radius: var(--border-radius);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: white;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px 18px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: var(--border-radius);
+            font-family: 'Inter', sans-serif;
+            font-size: 16px;
+            transition: var(--transition);
+            color: white;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+            background-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--darker-bg);
+            color: white;
+            padding: 80px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-bottom: 60px;
+        }
+
+        .footer-column h4 {
+            font-size: 18px;
+            margin-bottom: 25px;
+            color: white;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--primary);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-column a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-column a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .footer-logo-img {
+            height: 40px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .footer-logo-text {
+            font-size: 24px;
+            font-weight: 700;
+            color: white;
+        }
+
+        .footer-logo-text span {
+            color: var(--primary);
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-icon:hover {
+            background-color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        /* WhatsApp Button */
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.5);
+            z-index: 999;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .whatsapp-btn:hover {
+            background-color: #128C7E;
+            transform: scale(1.1);
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 1200px) {
+            .hero-image {
+                width: 40%;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .hero {
+                padding: 140px 0 80px;
+            }
+            
+            .hero h1 {
+                font-size: 40px;
+            }
+            
+            .hero-image {
+                position: relative;
+                width: 100%;
+                transform: none;
+                top: auto;
+                margin-top: 50px;
+            }
+            
+            .why-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .pricing-card.popular {
+                transform: none;
+            }
+            
+            .pricing-card.popular:hover {
+                transform: translateY(-10px);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            nav ul {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background-color: var(--secondary);
+                flex-direction: column;
+                align-items: center;
+                justify-content: flex-start;
+                padding-top: 50px;
+                transition: var(--transition);
+                box-shadow: var(--shadow-lg);
+                border-top: 1px solid rgba(255, 255, 255, 0.1);
+            }
+            
+            nav ul.active {
+                left: 0;
+            }
+            
+            nav ul li {
+                margin: 15px 0;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .hero p {
+                font-size: 16px;
+            }
+            
+            .section-header h2 {
+                font-size: 32px;
+            }
+            
+            .process-steps {
+                grid-template-columns: 1fr;
+            }
+            
+            .process-step:not(:last-child)::after {
+                display: none;
+            }
+            
+            .process-step {
+                margin-bottom: 40px;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .footer-column h4::after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            
+            .footer-logo {
+                justify-content: center;
+            }
+            
+            .footer-social {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+            
+            .hero-features {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .section-header h2 {
+                font-size: 28px;
+            }
+            
+            .service-card {
+                padding: 30px 20px;
+            }
+            
+            .contact-form {
+                padding: 30px 20px;
+            }
+            
+            .whatsapp-btn {
+                bottom: 20px;
+                right: 20px;
+                width: 55px;
+                height: 55px;
+                font-size: 26px;
+            }
+            
+            .price-amount {
+                font-size: 40px;
+            }
+        }
+
+        /* Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        /* Page Sections */
+        .page-section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .page-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Logo Upload Instructions */
+        .logo-instructions {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            background-color: var(--primary);
+            color: white;
+            padding: 15px;
+            border-radius: var(--border-radius);
+            font-size: 12px;
+            max-width: 250px;
+            box-shadow: var(--shadow-lg);
+            z-index: 998;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/27659286392?text=Hi%20NETWING!%20I'm%20interested%20in%20your%20website%20development%20services" class="whatsapp-btn" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+    
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="#home" class="logo-container">
+                <!-- Custom Logo - Will be loaded from your file -->
+                <img id="customLogo" class="custom-logo" src="" alt="NETWING Logo" onerror="this.style.display='none'; document.getElementById('fallbackLogo').style.display='flex';">
+                <!-- Fallback Logo -->
+                <div id="fallbackLogo" class="logo-fallback">NW</div>
+                <div class="logo-text">NET<span>WING</span></div>
+            </a>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav>
+                <ul id="navMenu">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#process">Process</a></li>
+                    <li><a href="#why-us">Why Us</a></li>
+                    <li><a href="#testimonials">Testimonials</a></li>
+                    <li><a href="#pricing">Pricing</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            
+            <a href="#contact" class="header-cta">Start Project</a>
+        </div>
+    </header>
+
+    <!-- Home Section -->
+    <section id="home" class="hero page-section">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Get a Professional Website <span>Without the Hassle</span></h1>
+                <p>Transform your business with custom web solutions designed for South African businesses. From concept to launch, we handle everything so you can focus on what you do best.</p>
+                
+                <div class="hero-features">
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <span>Mobile Responsive Design</span>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <span>Fast Loading Speed</span>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <span>SEO Optimized</span>
+                    </div>
+                </div>
+                
+                <div class="hero-buttons">
+                    <a href="#contact" class="btn btn-primary">Get Your Free Quote</a>
+                    <a href="#services" class="btn btn-secondary">View Our Services</a>
+                </div>
+            </div>
+            
+            <div class="hero-image">
+                <div class="hero-image-placeholder">
+                    <div style="text-align: center; padding: 20px;">
+                        <i class="fas fa-laptop-code" style="font-size: 60px; margin-bottom: 20px; color: var(--primary);"></i>
+                        <div>Professional Website Development</div>
+                        <div style="font-size: 18px; margin-top: 10px; color: var(--light-gray);">Custom Solutions for South African Businesses</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section page-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h3>50+</h3>
+                    <p>Happy Clients</p>
+                </div>
+                <div class="stat-item">
+                    <h3>100+</h3>
+                    <p>Projects Completed</p>
+                </div>
+                <div class="stat-item">
+                    <h3>24/7</h3>
+                    <p>Support Available</p>
+                </div>
+                <div class="stat-item">
+                    <h3>100%</h3>
+                    <p>Client Satisfaction</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services page-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Complete Web Solutions for Your Business</h2>
+                <p>From design to deployment, we provide everything you need to establish a powerful online presence</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3>Custom Website Development</h3>
+                    <p>Tailored websites built from scratch to match your brand identity and business goals perfectly.</p>
+                    <a href="#contact" class="service-link">
+                        Learn More <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Responsive Design</h3>
+                    <p>Your website looks stunning and functions flawlessly on all devices - desktop, tablet, and mobile.</p>
+                    <a href="#contact" class="service-link">
+                        Learn More <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>Maintenance & Support</h3>
+                    <p>Keep your website running smoothly with regular updates, backups, and technical support.</p>
+                    <a href="#contact" class="service-link">
+                        Learn More <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3>SEO Optimization</h3>
+                    <p>Get found on Google with strategic SEO optimization tailored for the South African market.</p>
+                    <a href="#contact" class="service-link">
+                        Learn More <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-tachometer-alt"></i>
+                    </div>
+                    <h3>Website Speed Optimization</h3>
+                    <p>Lightning-fast loading times optimized for South African internet speeds and infrastructure.</p>
+                    <a href="#contact" class="service-link">
+                        Learn More <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <h3>E-commerce Solutions</h3>
+                    <p>Complete online store setup with payment gateway integration and product management.</p>
+                    <a href="#contact" class="service-link">
+                        Learn More <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="services-cta">
+                <a href="#pricing" class="btn btn-primary">View All Services & Pricing</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section id="process" class="process page-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>From Concept to Launch in 4 Simple Steps</h2>
+                <p>Our proven process ensures your website is delivered on time, on budget, and exceeds expectations.</p>
+            </div>
+            
+            <div class="process-steps">
+                <div class="process-step">
+                    <div class="step-number">1</div>
+                    <h3>Discovery & Planning</h3>
+                    <p>We learn about your business, goals, and target audience to create the perfect strategy.</p>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-number">2</div>
+                    <h3>Design & Approval</h3>
+                    <p>Review custom designs and provide feedback until you're 100% satisfied with the look.</p>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-number">3</div>
+                    <h3>Development & Testing</h3>
+                    <p>We build your website with clean code and test across all devices and browsers.</p>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-number">4</div>
+                    <h3>Launch & Support</h3>
+                    <p>Your website goes live and we provide training plus ongoing support for peace of mind.</p>
+                </div>
+            </div>
+            
+            <div class="process-stats">
+                <div class="process-stat-item">
+                    <h3>6 Weeks</h3>
+                    <p>Average Timeline</p>
+                </div>
+                
+                <div class="process-stat-item">
+                    <h3>100%</h3>
+                    <p>Quality Guaranteed</p>
+                </div>
+                
+                <div class="process-stat-item">
+                    <h3>3-6 Months</h3>
+                    <p>Support Included</p>
+                </div>
+                
+                <div class="process-stat-item">
+                    <h3>No Upfront</h3>
+                    <p>Payment Required</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section id="why-us" class="why-us page-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Why Choose NETWING</h2>
+                <p>Your Trusted Partner for Digital Success in South Africa</p>
+            </div>
+            
+            <div class="why-content">
+                <div class="why-text">
+                    <h2>Your Trusted Partner for Digital Success</h2>
+                    <p>We understand the unique challenges of South African businesses. Our local expertise combined with world-class development ensures you get a website that truly works for your market.</p>
+                    
+                    <ul class="why-features">
+                        <li>
+                            <i class="fas fa-rocket"></i>
+                            <div>
+                                <strong>Fast Turnaround</strong>
+                                <p>Launch your website in just 6 weeks with our streamlined development process.</p>
+                            </div>
+                        </li>
+                        
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <strong>Local Support</strong>
+                                <p>Based in South Africa, we're in your timezone and understand your market.</p>
+                            </div>
+                        </li>
+                        
+                        <li>
+                            <i class="fas fa-coins"></i>
+                            <div>
+                                <strong>Transparent Pricing</strong>
+                                <p>No hidden costs or surprise fees. You know exactly what you're paying for.</p>
+                            </div>
+                        </li>
+                        
+                        <li>
+                            <i class="fas fa-award"></i>
+                            <div>
+                                <strong>100% Client Satisfaction</strong>
+                                <p>We don't stop until you're completely happy with your new website.</p>
+                            </div>
+                        </li>
+                    </ul>
+                    
+                    <div style="margin-top: 40px;">
+                        <a href="#contact" class="btn btn-primary">Start Your Project Today</a>
+                    </div>
+                </div>
+                
+                <div class="why-image">
+                    <div class="why-image-placeholder">
+                        <div style="text-align: center; padding: 20px;">
+                            <i class="fas fa-users" style="font-size: 60px; margin-bottom: 20px; color: var(--primary);"></i>
+                            <div>Local South African Support</div>
+                            <div style="font-size: 18px; margin-top: 10px; color: var(--light-gray);">Based in South Africa • Understand Your Market</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials page-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>What Our Clients Say</h2>
+                <p>Don't just take our word for it - hear from businesses we've helped transform</p>
+            </div>
+            
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        "NETWING transformed our online presence. Our new website has increased our leads by 40% in just 3 months!"
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">JS</div>
+                        <div class="author-info">
+                            <h4>John Smith</h4>
+                            <p>CEO, Smith & Co.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        "The team was professional, responsive, and delivered exactly what we needed. Highly recommend!"
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">MJ</div>
+                        <div class="author-info">
+                            <h4>Mary Johnson</h4>
+                            <p>Owner, Beauty Haven</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        "As a small business, I was worried about costs. NETWING provided amazing value and quality."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">RB</div>
+                        <div class="author-info">
+                            <h4>Robert Brown</h4>
+                            <p>Founder, Tech Solutions SA</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="pricing page-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Simple, Transparent Pricing</h2>
+                <p>Choose the package that fits your business needs and budget. All packages include our 100% satisfaction guarantee.</p>
+            </div>
+            
+            <div class="pricing-tables">
+                <!-- Starter Package -->
+                <div class="pricing-card">
+                    <div class="package-name">Starter</div>
+                    <div class="package-description">Perfect for small businesses and startups looking to establish their first online presence</div>
+                    
+                    <div class="price">
+                        <div class="price-amount">R2,499</div>
+                        <div class="price-period">one-time payment</div>
+                    </div>
+                    
+                    <ul class="features-list">
+                        <li><i class="fas fa-check feature-icon"></i> 3-5 Page Custom Website</li>
+                        <li><i class="fas fa-check feature-icon"></i> Mobile Responsive Design</li>
+                        <li><i class="fas fa-check feature-icon"></i> Basic SEO Setup</li>
+                        <li><i class="fas fa-check feature-icon"></i> Contact Form Integration</li>
+                        <li><i class="fas fa-check feature-icon"></i> 2 Week Delivery</li>
+                        <li><i class="fas fa-check feature-icon"></i> 1 Month Free Support</li>
+                        <li class="feature-not-included"><i class="fas fa-times feature-icon"></i> E-commerce Functionality</li>
+                        <li class="feature-not-included"><i class="fas fa-times feature-icon"></i> Advanced SEO</li>
+                    </ul>
+                    
+                    <a href="https://wa.me/27659286392?text=I'm interested in the Starter package" class="btn btn-primary" style="width: 100%; text-align: center;" target="_blank">
+                        Get Started
+                    </a>
+                </div>
+                
+                <!-- Professional Package -->
+                <div class="pricing-card popular">
+                    <div class="popular-badge">MOST POPULAR</div>
+                    <div class="package-name">Professional</div>
+                    <div class="package-description">Ideal for growing businesses needing a complete online solution with better performance</div>
+                    
+                    <div class="price">
+                        <div class="price-amount">R4,999</div>
+                        <div class="price-period">one-time payment</div>
+                    </div>
+                    
+                    <ul class="features-list">
+                        <li><i class="fas fa-check feature-icon"></i> 5-7 Page Custom Website</li>
+                        <li><i class="fas fa-check feature-icon"></i> Mobile Responsive Design</li>
+                        <li><i class="fas fa-check feature-icon"></i> Advanced SEO Optimization</li>
+                        <li><i class="fas fa-check feature-icon"></i> Contact Form + Lead Capture</li>
+                        <li><i class="fas fa-check feature-icon"></i> Google Analytics Integration</li>
+                        <li><i class="fas fa-check feature-icon"></i> Speed Optimization</li>
+                        <li><i class="fas fa-check feature-icon"></i> 4 Week Delivery</li>
+                        <li><i class="fas fa-check feature-icon"></i> 3 Months Free Support</li>
+                    </ul>
+                    
+                    <a href="https://wa.me/27659286392?text=I'm interested in the Professional package" class="btn btn-primary" style="width: 100%; text-align: center;" target="_blank">
+                        Choose Plan
+                    </a>
+                </div>
+                
+                <!-- Business Package -->
+                <div class="pricing-card">
+                    <div class="package-name">Business</div>
+                    <div class="package-description">Complete solution for established businesses needing full features and e-commerce</div>
+                    
+                    <div class="price">
+                        <div class="price-amount">R8,999</div>
+                        <div class="price-period">one-time payment</div>
+                    </div>
+                    
+                    <ul class="features-list">
+                        <li><i class="fas fa-check feature-icon"></i> 8-12 Page Custom Website</li>
+                        <li><i class="fas fa-check feature-icon"></i> Mobile Responsive Design</li>
+                        <li><i class="fas fa-check feature-icon"></i> Advanced SEO + Local SEO</li>
+                        <li><i class="fas fa-check feature-icon"></i> E-commerce Functionality</li>
+                        <li><i class="fas fa-check feature-icon"></i> Payment Gateway Integration</li>
+                        <li><i class="fas fa-check feature-icon"></i> Product/Service Management</li>
+                        <li><i class="fas fa-check feature-icon"></i> Custom Animations & Effects</li>
+                        <li><i class="fas fa-check feature-icon"></i> 6 Months Free Support</li>
+                    </ul>
+                    
+                    <a href="https://wa.me/27659286392?text=I'm interested in the Business package" class="btn btn-primary" style="width: 100%; text-align: center;" target="_blank">
+                        Choose Plan
+                    </a>
+                </div>
+            </div>
+            
+            <div class="pricing-cta">
+                <p style="color: var(--light-gray); margin-bottom: 30px; font-size: 18px;">
+                    <strong>Need a custom solution?</strong> Contact us for a tailored quote based on your specific requirements.
+                </p>
+                <a href="#contact" class="btn btn-secondary">Request Custom Quote</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact page-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Ready to Take Your Business Online?</h2>
+                <p>Get a professional website that attracts customers, builds trust, and grows your business. Let's turn your vision into reality.</p>
+            </div>
+            
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>Get in Touch</h3>
+                    <p>Contact us today to discuss your project. We'll provide a free consultation and quote with no obligation.</p>
+                    
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <div>
+                                <h4>Phone</h4>
+                                <p>+27 65 928 6392</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h4>Email</h4>
+                                <p>netwing.sa@gmail.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fab fa-whatsapp"></i>
+                            </div>
+                            <div>
+                                <h4>WhatsApp</h4>
+                                <p>+27 65 928 6392</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div>
+                                <h4>Contact Person</h4>
+                                <p>Kemotheo Tlhale</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 40px;">
+                        <h4>Why Choose NETWING?</h4>
+                        <div style="display: flex; flex-wrap: wrap; gap: 15px; margin-top: 20px;">
+                            <div style="background-color: rgba(255, 255, 255, 0.1); padding: 15px; border-radius: var(--border-radius); flex: 1; min-width: 150px; border: 1px solid rgba(255, 255, 255, 0.1);">
+                                <i class="fas fa-check" style="color: var(--success); margin-bottom: 10px;"></i>
+                                <div style="font-weight: 600;">No Upfront Payment</div>
+                            </div>
+                            <div style="background-color: rgba(255, 255, 255, 0.1); padding: 15px; border-radius: var(--border-radius); flex: 1; min-width: 150px; border: 1px solid rgba(255, 255, 255, 0.1);">
+                                <i class="fas fa-check" style="color: var(--success); margin-bottom: 10px;"></i>
+                                <div style="font-weight: 600;">Quick Response Time</div>
+                            </div>
+                            <div style="background-color: rgba(255, 255, 255, 0.1); padding: 15px; border-radius: var(--border-radius); flex: 1; min-width: 150px; border: 1px solid rgba(255, 255, 255, 0.1);">
+                                <i class="fas fa-check" style="color: var(--success); margin-bottom: 10px;"></i>
+                                <div style="font-weight: 600;">Quality Guaranteed</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <h3 style="margin-bottom: 25px;">Send Us a Message</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" class="form-control" placeholder="Enter your name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" class="form-control" placeholder="Enter your email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" class="form-control" placeholder="Enter your phone number" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="service">Service Interested In</label>
+                            <select id="service" class="form-control" required>
+                                <option value="">Select a service</option>
+                                <option value="starter">Starter Package</option>
+                                <option value="professional">Professional Package</option>
+                                <option value="business">Business Package</option>
+                                <option value="custom">Custom Solution</option>
+                                <option value="ecommerce">E-commerce Website</option>
+                                <option value="seo">SEO Optimization</option>
+                                <option value="maintenance">Website Maintenance</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Your Message</label>
+                            <textarea id="message" class="form-control" placeholder="Tell us about your project..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <div class="footer-logo">
+                        <!-- Footer Logo -->
+                        <img id="footerLogo" class="footer-logo-img" src="" alt="NETWING Logo" onerror="this.style.display='none';">
+                        <div class="footer-logo-text">NET<span>WING</span></div>
+                    </div>
+                    <p style="color: #cbd5e1;">Professional web development services for South African businesses. Building digital excellence since day one.</p>
+                    
+                    <div class="footer-social">
+                        <a href="https://wa.me/27659286392" class="social-icon" target="_blank">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                        <a href="mailto:netwing.sa@gmail.com" class="social-icon">
+                            <i class="fas fa-envelope"></i>
+                        </a>
+                        <a href="#" class="social-icon">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-icon">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-icon">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#process">Our Process</a></li>
+                        <li><a href="#why-us">Why Choose Us</a></li>
+                        <li><a href="#testimonials">Testimonials</a></li>
+                        <li><a href="#pricing">Pricing</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Our Services</h4>
+                    <ul>
+                        <li><a href="#services">Website Development</a></li>
+                        <li><a href="#services">Responsive Design</a></li>
+                        <li><a href="#services">E-commerce Solutions</a></li>
+                        <li><a href="#services">SEO Optimization</a></li>
+                        <li><a href="#services">Website Maintenance</a></li>
+                        <li><a href="#services">Speed Optimization</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Contact Information</h4>
+                    <div style="margin-top: 20px; color: #cbd5e1;">
+                        <p><i class="fas fa-map-marker-alt" style="margin-right: 10px; color: var(--primary);"></i> South Africa</p>
+                        <p><i class="fas fa-phone-alt" style="margin-right: 10px; color: var(--primary);"></i> +27 65 928 6392</p>
+                        <p><i class="fas fa-envelope" style="margin-right: 10px; color: var(--primary);"></i> netwing.sa@gmail.com</p>
+                        <p><i class="fas fa-user" style="margin-right: 10px; color: var(--primary);"></i> Kemotheo Tlhale</p>
+                    </div>
+                    
+                    <div style="margin-top: 30px;">
+                        <a href="#contact" class="btn btn-primary">Start Your Project</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 NETWING Website Development. All rights reserved. Website hosted on Netlify.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Logo Upload Instructions (Hidden by default) -->
+    <div id="logoInstructions" class="logo-instructions">
+        <strong>To add your logo:</strong>
+        <p>1. Save your logo file in the same folder as this HTML file</p>
+        <p>2. Name it "netwing-logo.png" or update the logo URL in the JavaScript below</p>
+        <p>3. Refresh the page</p>
+        <button onclick="hideInstructions()" style="background: white; color: var(--primary); border: none; padding: 5px 10px; border-radius: 4px; margin-top: 10px; cursor: pointer;">Got it!</button>
+    </div>
+
+    <script>
+        // Mobile Menu Toggle
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const navMenu = document.getElementById('navMenu');
+            const navLinks = document.querySelectorAll('nav ul li a');
+            const header = document.querySelector('header');
+            
+            // Try to load custom logo
+            loadCustomLogo();
+            
+            // Show logo instructions on first visit
+            if (!localStorage.getItem('logoInstructionsShown')) {
+                setTimeout(() => {
+                    document.getElementById('logoInstructions').style.display = 'block';
+                }, 3000);
+            }
+            
+            // Mobile menu toggle
+            mobileMenuBtn.addEventListener('click', function() {
+                navMenu.classList.toggle('active');
+                mobileMenuBtn.innerHTML = navMenu.classList.contains('active') 
+                    ? '<i class="fas fa-times"></i>' 
+                    : '<i class="fas fa-bars"></i>';
+            });
+            
+            // Close mobile menu when clicking a link
+            navLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    navMenu.classList.remove('active');
+                    mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                });
+            });
+            
+            // Header scroll effect
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 100) {
+                    header.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.3)';
+                } else {
+                    header.style.boxShadow = 'none';
+                }
+            });
+            
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    if(this.getAttribute('href') === '#') return;
+                    
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    
+                    if(targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Form submission
+            const contactForm = document.getElementById('contactForm');
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    // Get form values
+                    const name = document.getElementById('name').value;
+                    const email = document.getElementById('email').value;
+                    const phone = document.getElementById('phone').value;
+                    const service = document.getElementById('service').value;
+                    const message = document.getElementById('message').value;
+                    
+                    // Create WhatsApp message
+                    const whatsappMessage = `Hi NETWING!%0A%0AName: ${name}%0AEmail: ${email}%0APhone: ${phone}%0AService: ${service}%0AMessage: ${message}`;
+                    
+                    // Open WhatsApp with pre-filled message
+                    window.open(`https://wa.me/27659286392?text=${whatsappMessage}`, '_blank');
+                    
+                    // Reset form
+                    contactForm.reset();
+                    
+                    // Show success message
+                    alert('Thank you for your message! You will now be redirected to WhatsApp to complete your inquiry.');
+                });
+            }
+            
+            // Intersection Observer for animation
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+            
+            // Observe all page sections
+            document.querySelectorAll('.page-section').forEach(section => {
+                observer.observe(section);
+            });
+            
+            // Initialize first section as visible
+            document.querySelector('.page-section').classList.add('visible');
+        });
+        
+        // Function to load custom logo
+        function loadCustomLogo() {
+            // List of possible logo file names and locations
+            const logoPaths = [
+                'netwing-logo.png',
+                'logo.png',
+                'images/netwing-logo.png',
+                'images/logo.png',
+                'assets/netwing-logo.png',
+                'assets/logo.png',
+                'NETWING Website Development Logo.png', // Your original file name
+                'images/NETWING Website Development Logo.png'
+            ];
+            
+            const customLogo = document.getElementById('customLogo');
+            const footerLogo = document.getElementById('footerLogo');
+            
+            // Try each possible logo path
+            logoPaths.forEach(path => {
+                const img = new Image();
+                img.src = path;
+                img.onload = function() {
+                    // Logo found and loaded successfully
+                    customLogo.src = path;
+                    footerLogo.src = path;
+                    
+                    // Set logo alt text
+                    customLogo.alt = 'NETWING Website Development Logo';
+                    footerLogo.alt = 'NETWING Website Development Logo';
+                    
+                    // Show logos
+                    customLogo.style.display = 'block';
+                    footerLogo.style.display = 'block';
+                    
+                    // Hide fallback logo
+                    document.getElementById('fallbackLogo').style.display = 'none';
+                };
+            });
+        }
+        
+        // Function to manually set logo URL
+        function setLogoUrl(url) {
+            const customLogo = document.getElementById('customLogo');
+            const footerLogo = document.getElementById('footerLogo');
+            
+            customLogo.src = url;
+            footerLogo.src = url;
+            
+            customLogo.style.display = 'block';
+            footerLogo.style.display = 'block';
+            document.getElementById('fallbackLogo').style.display = 'none';
+            
+            console.log('Logo URL set to:', url);
+        }
+        
+        // Hide instructions
+        function hideInstructions() {
+            document.getElementById('logoInstructions').style.display = 'none';
+            localStorage.setItem('logoInstructionsShown', 'true');
+        }
+        
+        // Marketing integration message
+        console.log("%cNETWING Website Development", "color: #2563eb; font-size: 20px; font-weight: bold;");
+        console.log("%cTo add your custom logo:", "color: #0f172a; font-size: 16px;");
+        console.log("%c1. Save your logo file in the same folder as this HTML file", "color: #64748b;");
+        console.log("%c2. Name it 'netwing-logo.png' or use setLogoUrl('your-logo.png')", "color: #64748b;");
+        console.log("%c3. Common names: logo.png, netwing-logo.png, NETWING Website Development Logo.png", "color: #64748b;");
+        console.log("%cContact: +27 65 928 6392 | netwing.sa@gmail.com", "color: #2563eb; font-weight: bold;");
+        
+        // Instructions for using your logo:
+        console.log("\n\n=== HOW TO USE YOUR LOGO ===");
+        console.log("Option 1: Save your logo file as 'netwing-logo.png' in the same folder as this HTML file");
+        console.log("Option 2: Call setLogoUrl('your-logo-filename.png') in the browser console");
+        console.log("Option 3: Edit the 'logoPaths' array in the JavaScript to include your logo filename");
+    </script>
+</body>
+</html>
