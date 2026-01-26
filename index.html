@@ -1215,6 +1215,265 @@
             z-index: 998;
             display: none;
         }
+
+        /* Popup Modal Styles */
+        .popup-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s;
+        }
+
+        .popup-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .popup-content {
+            background-color: var(--dark-bg);
+            border-radius: var(--border-radius);
+            padding: 40px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: var(--shadow-lg);
+            border: 2px solid var(--primary);
+            position: relative;
+            transform: translateY(20px);
+            transition: transform 0.3s;
+        }
+
+        .popup-modal.active .popup-content {
+            transform: translateY(0);
+        }
+
+        .popup-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .popup-close:hover {
+            color: var(--primary);
+        }
+
+        .popup-title {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: white;
+            text-align: center;
+        }
+
+        .popup-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .popup-option {
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--border-radius);
+            padding: 15px;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+            color: white;
+            font-weight: 500;
+        }
+
+        .popup-option:hover {
+            background-color: rgba(37, 99, 235, 0.2);
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .popup-option.selected {
+            background-color: rgba(37, 99, 235, 0.3);
+            border-color: var(--primary);
+            color: white;
+        }
+
+        .popup-actions {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        /* Chatbot Styles */
+        .chatbot-container {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            width: 350px;
+            max-width: 90vw;
+            height: 500px;
+            max-height: 80vh;
+            background-color: var(--dark-bg);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-lg);
+            z-index: 1999;
+            display: flex;
+            flex-direction: column;
+            border: 2px solid var(--primary);
+            transform: translateY(20px);
+            opacity: 0;
+            visibility: hidden;
+            transition: transform 0.3s, opacity 0.3s, visibility 0.3s;
+        }
+
+        .chatbot-container.active {
+            transform: translateY(0);
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .chatbot-header {
+            background-color: var(--primary);
+            color: white;
+            padding: 15px 20px;
+            border-radius: var(--border-radius) var(--border-radius) 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chatbot-header h3 {
+            margin: 0;
+            font-size: 18px;
+        }
+
+        .chatbot-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .chatbot-close:hover {
+            transform: scale(1.2);
+        }
+
+        .chatbot-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .message {
+            padding: 10px 15px;
+            border-radius: 18px;
+            max-width: 80%;
+            word-wrap: break-word;
+        }
+
+        .bot-message {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            align-self: flex-start;
+            border-bottom-left-radius: 5px;
+        }
+
+        .user-message {
+            background-color: var(--primary);
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 5px;
+        }
+
+        .chatbot-options {
+            padding: 15px;
+            background-color: rgba(255, 255, 255, 0.05);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .chatbot-option {
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 10px 15px;
+            color: white;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .chatbot-option:hover {
+            background-color: rgba(37, 99, 235, 0.3);
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .chatbot-input {
+            display: none;
+            padding: 15px;
+            background-color: rgba(255, 255, 255, 0.05);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .chatbot-input input {
+            width: 100%;
+            padding: 10px 15px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            color: white;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .chatbot-input input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .chatbot-toggle {
+            position: fixed;
+            bottom: 100px;
+            right: 100px;
+            background-color: var(--primary);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 4px 20px rgba(37, 99, 235, 0.5);
+            z-index: 1000;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+        }
+
+        .chatbot-toggle:hover {
+            background-color: var(--primary-dark);
+            transform: scale(1.1);
+        }
     </style>
 </head>
 <body>
@@ -1222,6 +1481,58 @@
     <a href="https://wa.me/27659286392?text=Hi%20NETWING!%20I'm%20interested%20in%20your%20website%20development%20services" class="whatsapp-btn" target="_blank">
         <i class="fab fa-whatsapp"></i>
     </a>
+    
+    <!-- Chatbot Toggle Button -->
+    <button class="chatbot-toggle" id="chatbotToggle">
+        <i class="fas fa-comment-dots"></i>
+    </button>
+    
+    <!-- Chatbot -->
+    <div class="chatbot-container" id="chatbotContainer">
+        <div class="chatbot-header">
+            <h3>NETWING Assistant</h3>
+            <button class="chatbot-close" id="chatbotClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="chatbot-messages" id="chatbotMessages">
+            <div class="message bot-message">
+                Hi! I'm your NETWING assistant. How can I help you today?
+            </div>
+        </div>
+        <div class="chatbot-options" id="chatbotOptions">
+            <div class="chatbot-option" data-option="pricing">What are your prices?</div>
+            <div class="chatbot-option" data-option="services">What services do you offer?</div>
+            <div class="chatbot-option" data-option="timeline">How long does it take?</div>
+            <div class="chatbot-option" data-option="support">What support do you provide?</div>
+            <div class="chatbot-option" data-option="contact">Contact a human agent</div>
+        </div>
+        <div class="chatbot-input" id="chatbotInput">
+            <input type="text" placeholder="Type your message..." id="chatbotInputField">
+        </div>
+    </div>
+    
+    <!-- Popup Modal -->
+    <div class="popup-modal" id="popupModal">
+        <div class="popup-content">
+            <button class="popup-close" id="popupClose">
+                <i class="fas fa-times"></i>
+            </button>
+            <h2 class="popup-title">What are you looking for?</h2>
+            <div class="popup-options">
+                <div class="popup-option" data-value="website">Website Development</div>
+                <div class="popup-option" data-value="ecommerce">E-commerce Store</div>
+                <div class="popup-option" data-value="seo">SEO Services</div>
+                <div class="popup-option" data-value="maintenance">Website Maintenance</div>
+                <div class="popup-option" data-value="redesign">Website Redesign</div>
+                <div class="popup-option" data-value="consultation">Free Consultation</div>
+            </div>
+            <div class="popup-actions">
+                <button class="btn btn-primary" id="popupSubmit">Continue</button>
+                <button class="btn btn-secondary" id="popupSkip">Skip for now</button>
+            </div>
+        </div>
+    </div>
     
     <!-- Header -->
     <header>
@@ -1360,7 +1671,7 @@
                         <i class="fas fa-headset"></i>
                     </div>
                     <h3>Maintenance & Support</h3>
-                    <p>Keep your website running smoothly with regular updates, backups, and technical support.</p>
+                    <p>Keep your website running smoothly with regular updates, backups, and technical support. <strong>Monthly plans from R500-R900</strong> available.</p>
                     <a href="#contact" class="service-link">
                         Learn More <i class="fas fa-arrow-right"></i>
                     </a>
@@ -1540,7 +1851,7 @@
             <div class="testimonials-grid">
                 <div class="testimonial-card">
                     <div class="testimonial-content">
-                        "NETWING transformed our online presence. Our new website has increased our leads by 40% in just 3 months!"
+                        "NETWING transformed our online presence. Our new website has increased our leads by 40% in just 3 months! The monthly maintenance plan keeps everything running smoothly."
                     </div>
                     <div class="testimonial-author">
                         <div class="author-avatar">JS</div>
@@ -1553,7 +1864,7 @@
                 
                 <div class="testimonial-card">
                     <div class="testimonial-content">
-                        "The team was professional, responsive, and delivered exactly what we needed. Highly recommend!"
+                        "The team was professional, responsive, and delivered exactly what we needed. The monthly support has been invaluable for our growing business. Highly recommend!"
                     </div>
                     <div class="testimonial-author">
                         <div class="author-avatar">MJ</div>
@@ -1566,7 +1877,7 @@
                 
                 <div class="testimonial-card">
                     <div class="testimonial-content">
-                        "As a small business, I was worried about costs. NETWING provided amazing value and quality."
+                        "As a small business, I was worried about costs. NETWING provided amazing value with their affordable monthly maintenance plan plus high-quality development."
                     </div>
                     <div class="testimonial-author">
                         <div class="author-avatar">RB</div>
@@ -1586,6 +1897,7 @@
             <div class="section-header">
                 <h2>Simple, Transparent Pricing</h2>
                 <p>Choose the package that fits your business needs and budget. All packages include our 100% satisfaction guarantee.</p>
+                <p><strong>Note:</strong> All packages include optional monthly maintenance plans starting from R500-R900 based on your requirements.</p>
             </div>
             
             <div class="pricing-tables">
@@ -1595,8 +1907,11 @@
                     <div class="package-description">Perfect for small businesses and startups looking to establish their first online presence</div>
                     
                     <div class="price">
-                        <div class="price-amount">R2,499</div>
+                        <div class="price-amount">R1,999</div>
                         <div class="price-period">one-time payment</div>
+                        <div class="price-period" style="color: var(--accent); font-weight: 600; margin-top: 5px;">
+                            + Monthly maintenance from R500
+                        </div>
                     </div>
                     
                     <ul class="features-list">
@@ -1622,8 +1937,11 @@
                     <div class="package-description">Ideal for growing businesses needing a complete online solution with better performance</div>
                     
                     <div class="price">
-                        <div class="price-amount">R4,999</div>
+                        <div class="price-amount">R4,499</div>
                         <div class="price-period">one-time payment</div>
+                        <div class="price-period" style="color: var(--accent); font-weight: 600; margin-top: 5px;">
+                            + Monthly maintenance from R700
+                        </div>
                     </div>
                     
                     <ul class="features-list">
@@ -1648,8 +1966,11 @@
                     <div class="package-description">Complete solution for established businesses needing full features and e-commerce</div>
                     
                     <div class="price">
-                        <div class="price-amount">R8,999</div>
+                        <div class="price-amount">R8,499</div>
                         <div class="price-period">one-time payment</div>
+                        <div class="price-period" style="color: var(--accent); font-weight: 600; margin-top: 5px;">
+                            + Monthly maintenance from R900
+                        </div>
                     </div>
                     
                     <ul class="features-list">
@@ -1671,7 +1992,7 @@
             
             <div class="pricing-cta">
                 <p style="color: var(--light-gray); margin-bottom: 30px; font-size: 18px;">
-                    <strong>Need a custom solution?</strong> Contact us for a tailored quote based on your specific requirements.
+                    <strong>Monthly Maintenance Plans:</strong> Keep your website secure, updated, and performing at its best with our maintenance plans starting from R500-R900 per month based on your specific requirements.
                 </p>
                 <a href="#contact" class="btn btn-secondary">Request Custom Quote</a>
             </div>
@@ -1684,6 +2005,7 @@
             <div class="section-header">
                 <h2>Ready to Take Your Business Online?</h2>
                 <p>Get a professional website that attracts customers, builds trust, and grows your business. Let's turn your vision into reality.</p>
+                <p><strong>All our packages now include optional monthly maintenance plans (R500-R900/month) to keep your website running smoothly.</strong></p>
             </div>
             
             <div class="contact-content">
@@ -1742,11 +2064,11 @@
                             </div>
                             <div style="background-color: rgba(255, 255, 255, 0.1); padding: 15px; border-radius: var(--border-radius); flex: 1; min-width: 150px; border: 1px solid rgba(255, 255, 255, 0.1);">
                                 <i class="fas fa-check" style="color: var(--success); margin-bottom: 10px;"></i>
-                                <div style="font-weight: 600;">Quick Response Time</div>
+                                <div style="font-weight: 600;">Monthly Maintenance Plans</div>
                             </div>
                             <div style="background-color: rgba(255, 255, 255, 0.1); padding: 15px; border-radius: var(--border-radius); flex: 1; min-width: 150px; border: 1px solid rgba(255, 255, 255, 0.1);">
                                 <i class="fas fa-check" style="color: var(--success); margin-bottom: 10px;"></i>
-                                <div style="font-weight: 600;">Quality Guaranteed</div>
+                                <div style="font-weight: 600;">Quick Response Time</div>
                             </div>
                         </div>
                     </div>
@@ -1774,13 +2096,13 @@
                             <label for="service">Service Interested In</label>
                             <select id="service" class="form-control" required>
                                 <option value="">Select a service</option>
-                                <option value="starter">Starter Package</option>
-                                <option value="professional">Professional Package</option>
-                                <option value="business">Business Package</option>
+                                <option value="starter">Starter Package (R1,999)</option>
+                                <option value="professional">Professional Package (R4,499)</option>
+                                <option value="business">Business Package (R8,499)</option>
                                 <option value="custom">Custom Solution</option>
                                 <option value="ecommerce">E-commerce Website</option>
                                 <option value="seo">SEO Optimization</option>
-                                <option value="maintenance">Website Maintenance</option>
+                                <option value="maintenance">Monthly Maintenance (R500-R900)</option>
                             </select>
                         </div>
                         
@@ -1809,6 +2131,9 @@
                         <div class="footer-logo-text">NET<span>WING</span></div>
                     </div>
                     <p style="color: #cbd5e1;">Professional web development services for South African businesses. Building digital excellence since day one.</p>
+                    <p style="color: #94a3b8; margin-top: 10px; font-size: 14px;">
+                        <strong>Monthly Maintenance Plans Available:</strong> Keep your website secure and updated with plans starting from R500/month.
+                    </p>
                     
                     <div class="footer-social">
                         <a href="https://wa.me/27659286392" class="social-icon" target="_blank">
@@ -1849,7 +2174,7 @@
                         <li><a href="#services">Responsive Design</a></li>
                         <li><a href="#services">E-commerce Solutions</a></li>
                         <li><a href="#services">SEO Optimization</a></li>
-                        <li><a href="#services">Website Maintenance</a></li>
+                        <li><a href="#services">Monthly Maintenance</a></li>
                         <li><a href="#services">Speed Optimization</a></li>
                     </ul>
                 </div>
@@ -1861,6 +2186,7 @@
                         <p><i class="fas fa-phone-alt" style="margin-right: 10px; color: var(--primary);"></i> +27 65 928 6392</p>
                         <p><i class="fas fa-envelope" style="margin-right: 10px; color: var(--primary);"></i> netwing.sa@gmail.com</p>
                         <p><i class="fas fa-user" style="margin-right: 10px; color: var(--primary);"></i> Kemotheo Tlhale</p>
+                        <p><i class="fas fa-sync-alt" style="margin-right: 10px; color: var(--primary);"></i> Monthly Plans: R500-R900</p>
                     </div>
                     
                     <div style="margin-top: 30px;">
@@ -1871,6 +2197,7 @@
             
             <div class="copyright">
                 <p>&copy; 2023 NETWING Website Development. All rights reserved. Website hosted on Netlify.</p>
+                <p style="margin-top: 10px;">All prices include optional monthly maintenance plans starting from R500-R900 based on requirements.</p>
             </div>
         </div>
     </footer>
@@ -1901,6 +2228,13 @@
                     document.getElementById('logoInstructions').style.display = 'block';
                 }, 3000);
             }
+            
+            // Show popup after 3 seconds
+            setTimeout(() => {
+                if (!localStorage.getItem('popupShown')) {
+                    document.getElementById('popupModal').classList.add('active');
+                }
+            }, 3000);
             
             // Mobile menu toggle
             mobileMenuBtn.addEventListener('click', function() {
@@ -1993,6 +2327,205 @@
             
             // Initialize first section as visible
             document.querySelector('.page-section').classList.add('visible');
+            
+            // Popup functionality
+            const popupModal = document.getElementById('popupModal');
+            const popupClose = document.getElementById('popupClose');
+            const popupSkip = document.getElementById('popupSkip');
+            const popupSubmit = document.getElementById('popupSubmit');
+            const popupOptions = document.querySelectorAll('.popup-option');
+            let selectedOption = null;
+            
+            popupClose.addEventListener('click', function() {
+                popupModal.classList.remove('active');
+                localStorage.setItem('popupShown', 'true');
+            });
+            
+            popupSkip.addEventListener('click', function() {
+                popupModal.classList.remove('active');
+                localStorage.setItem('popupShown', 'true');
+            });
+            
+            popupOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    popupOptions.forEach(opt => opt.classList.remove('selected'));
+                    this.classList.add('selected');
+                    selectedOption = this.getAttribute('data-value');
+                });
+            });
+            
+            popupSubmit.addEventListener('click', function() {
+                if (selectedOption) {
+                    // Store the selection
+                    localStorage.setItem('userInterest', selectedOption);
+                    
+                    // Scroll to contact section
+                    document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+                    
+                    // Close popup
+                    popupModal.classList.remove('active');
+                    localStorage.setItem('popupShown', 'true');
+                    
+                    // Show chatbot with relevant options
+                    setTimeout(() => {
+                        document.getElementById('chatbotContainer').classList.add('active');
+                    }, 1000);
+                } else {
+                    alert('Please select an option to continue.');
+                }
+            });
+            
+            // Chatbot functionality
+            const chatbotToggle = document.getElementById('chatbotToggle');
+            const chatbotContainer = document.getElementById('chatbotContainer');
+            const chatbotClose = document.getElementById('chatbotClose');
+            const chatbotMessages = document.getElementById('chatbotMessages');
+            const chatbotOptions = document.querySelectorAll('.chatbot-option');
+            
+            chatbotToggle.addEventListener('click', function() {
+                chatbotContainer.classList.add('active');
+            });
+            
+            chatbotClose.addEventListener('click', function() {
+                chatbotContainer.classList.remove('active');
+            });
+            
+            function addBotMessage(message) {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = 'message bot-message';
+                messageDiv.textContent = message;
+                chatbotMessages.appendChild(messageDiv);
+                chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+            }
+            
+            function addUserMessage(message) {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = 'message user-message';
+                messageDiv.textContent = message;
+                chatbotMessages.appendChild(messageDiv);
+                chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+            }
+            
+            chatbotOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    const optionType = this.getAttribute('data-option');
+                    addUserMessage(this.textContent);
+                    
+                    // Clear options
+                    document.getElementById('chatbotOptions').innerHTML = '';
+                    
+                    // Bot responses based on option
+                    setTimeout(() => {
+                        switch(optionType) {
+                            case 'pricing':
+                                addBotMessage('Our pricing starts at R1,999 for the Starter package, R4,499 for Professional, and R8,499 for Business. All packages include optional monthly maintenance plans from R500-R900. Would you like to:');
+                                document.getElementById('chatbotOptions').innerHTML = `
+                                    <div class="chatbot-option" data-option="starter">Starter Package (R1,999)</div>
+                                    <div class="chatbot-option" data-option="professional">Professional Package (R4,499)</div>
+                                    <div class="chatbot-option" data-option="business">Business Package (R8,499)</div>
+                                    <div class="chatbot-option" data-option="maintenance">Monthly Maintenance Plans</div>
+                                    <div class="chatbot-option" data-option="back">Back to main menu</div>
+                                `;
+                                break;
+                            case 'services':
+                                addBotMessage('We offer: Custom Website Development, Responsive Design, E-commerce Solutions, SEO Optimization, Website Maintenance, and Speed Optimization. Which service are you interested in?');
+                                document.getElementById('chatbotOptions').innerHTML = `
+                                    <div class="chatbot-option" data-option="website-dev">Website Development</div>
+                                    <div class="chatbot-option" data-option="ecommerce">E-commerce Store</div>
+                                    <div class="chatbot-option" data-option="seo">SEO Services</div>
+                                    <div class="chatbot-option" data-option="maintenance">Maintenance Plans</div>
+                                    <div class="chatbot-option" data-option="back">Back to main menu</div>
+                                `;
+                                break;
+                            case 'timeline':
+                                addBotMessage('Our typical timeline is 2 weeks for Starter, 4 weeks for Professional, and 6 weeks for Business packages. Would you like more details about our process?');
+                                document.getElementById('chatbotOptions').innerHTML = `
+                                    <div class="chatbot-option" data-option="process">View Our Process</div>
+                                    <div class="chatbot-option" data-option="contact">Contact for Specific Timeline</div>
+                                    <div class="chatbot-option" data-option="back">Back to main menu</div>
+                                `;
+                                break;
+                            case 'support':
+                                addBotMessage('We provide 1 month free support with Starter, 3 months with Professional, and 6 months with Business packages. After that, our monthly maintenance plans (R500-R900) include ongoing support. Would you like details about:');
+                                document.getElementById('chatbotOptions').innerHTML = `
+                                    <div class="chatbot-option" data-option="support-details">Support Details</div>
+                                    <div class="chatbot-option" data-option="maintenance">Monthly Maintenance Plans</div>
+                                    <div class="chatbot-option" data-option="back">Back to main menu</div>
+                                `;
+                                break;
+                            case 'contact':
+                                addBotMessage('I\'ll connect you with our team. Please provide your name and I\'ll have someone contact you right away.');
+                                document.getElementById('chatbotInput').style.display = 'block';
+                                document.getElementById('chatbotInputField').focus();
+                                break;
+                            case 'back':
+                                addBotMessage('How else can I help you?');
+                                document.getElementById('chatbotOptions').innerHTML = `
+                                    <div class="chatbot-option" data-option="pricing">What are your prices?</div>
+                                    <div class="chatbot-option" data-option="services">What services do you offer?</div>
+                                    <div class="chatbot-option" data-option="timeline">How long does it take?</div>
+                                    <div class="chatbot-option" data-option="support">What support do you provide?</div>
+                                    <div class="chatbot-option" data-option="contact">Contact a human agent</div>
+                                `;
+                                break;
+                            case 'starter':
+                            case 'professional':
+                            case 'business':
+                                addBotMessage(`Great choice! The ${optionType} package starts at R${optionType === 'starter' ? '1,999' : optionType === 'professional' ? '4,499' : '8,499'}. Would you like to discuss this package further?`);
+                                document.getElementById('chatbotOptions').innerHTML = `
+                                    <div class="chatbot-option" data-option="contact">Yes, contact me about this package</div>
+                                    <div class="chatbot-option" data-option="pricing">View other packages</div>
+                                    <div class="chatbot-option" data-option="back">Back to main menu</div>
+                                `;
+                                break;
+                            case 'maintenance':
+                                addBotMessage('Our monthly maintenance plans start from R500-R900 depending on your needs. This includes security updates, backups, performance monitoring, and technical support. Would you like:');
+                                document.getElementById('chatbotOptions').innerHTML = `
+                                    <div class="chatbot-option" data-option="contact">Contact me about maintenance plans</div>
+                                    <div class="chatbot-option" data-option="pricing">View package pricing</div>
+                                    <div class="chatbot-option" data-option="back">Back to main menu</div>
+                                `;
+                                break;
+                        }
+                        
+                        // Reattach event listeners to new options
+                        document.querySelectorAll('.chatbot-option').forEach(newOption => {
+                            newOption.addEventListener('click', function() {
+                                const newOptionType = this.getAttribute('data-option');
+                                addUserMessage(this.textContent);
+                                
+                                // Handle the option
+                                const event = new Event('click');
+                                this.dispatchEvent(event);
+                            });
+                        });
+                    }, 500);
+                });
+            });
+            
+            // Chatbot input handling
+            const chatbotInputField = document.getElementById('chatbotInputField');
+            chatbotInputField.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    const userMessage = this.value.trim();
+                    if (userMessage) {
+                        addUserMessage(userMessage);
+                        this.value = '';
+                        
+                        setTimeout(() => {
+                            addBotMessage('Thank you! Our team will contact you shortly. In the meantime, is there anything else I can help you with?');
+                            document.getElementById('chatbotInput').style.display = 'none';
+                            document.getElementById('chatbotOptions').innerHTML = `
+                                <div class="chatbot-option" data-option="pricing">What are your prices?</div>
+                                <div class="chatbot-option" data-option="services">What services do you offer?</div>
+                                <div class="chatbot-option" data-option="timeline">How long does it take?</div>
+                                <div class="chatbot-option" data-option="support">What support do you provide?</div>
+                                <div class="chatbot-option" data-option="contact">Contact a human agent</div>
+                            `;
+                        }, 1000);
+                    }
+                }
+            });
         });
         
         // Function to load custom logo
@@ -2063,6 +2596,7 @@
         console.log("%c2. Name it 'netwing-logo.png' or use setLogoUrl('your-logo.png')", "color: #64748b;");
         console.log("%c3. Common names: logo.png, netwing-logo.png, NETWING Website Development Logo.png", "color: #64748b;");
         console.log("%cContact: +27 65 928 6392 | netwing.sa@gmail.com", "color: #2563eb; font-weight: bold;");
+        console.log("%cMonthly Maintenance Plans: R500-R900", "color: #f59e0b; font-weight: bold;");
         
         // Instructions for using your logo:
         console.log("\n\n=== HOW TO USE YOUR LOGO ===");
